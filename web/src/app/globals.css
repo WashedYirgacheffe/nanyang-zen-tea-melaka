@@ -2,7 +2,7 @@
 
 :root {
   --bg: #FFFFFF;
-  --surface: #F2F4F3;
+  --surface: #F4F6F5;
   --ink: #111513;
   --muted: #525B56;
   --jade: #0D5C46;
@@ -40,7 +40,7 @@ body {
   overflow-x: clip;
 }
 
-/* Wide & flat ultra-bold sans display headings (又扁又粗无衬线) */
+/* Wide & flat ultra-bold sans display headings */
 .display-wide {
   font-family: var(--font-display);
   font-weight: 900;
@@ -52,37 +52,115 @@ body {
   transform-origin: left center;
 }
 
+.display-wide-center {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  display: inline-block;
+  max-width: 100%;
+  transform: scaleY(0.84);
+  transform-origin: center center;
+}
+
 @media (min-width: 640px) {
   .display-wide {
     width: 94%;
     transform: scaleX(1.06) scaleY(0.82);
   }
+  .display-wide-center {
+    transform: scaleX(1.06) scaleY(0.82);
+  }
 }
 
-/* Architectural 1px hairline border helpers inspired by 21st.dev Unicorn Studio */
-.hairline-t {
-  border-top: 1px solid var(--line);
+/* Architectural dashed rail system inspired by leibox.pantoria.cn */
+.rail-shell {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 72rem; /* max-w-6xl */
+  border-left: 1px dashed var(--line);
+  border-right: 1px dashed var(--line);
 }
 
-.hairline-b {
-  border-bottom: 1px solid var(--line);
+.rail-section {
+  position: relative;
+  border-top: 1px dashed var(--line);
 }
 
-.hairline-y {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+/* Precision corner crosshairs at dashed rail intersections */
+.rail-section::before,
+.rail-section::after {
+  content: "+";
+  position: absolute;
+  top: -10px;
+  font-size: 12px;
+  line-height: 1;
+  color: #9CA7A1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  user-select: none;
+  pointer-events: none;
 }
 
-/* Reduced motion compliance */
+.rail-section::before {
+  left: -5px;
+}
+
+.rail-section::after {
+  right: -5px;
+}
+
+/* Subtle hover micro-animations per design-taste-frontend rule 5 */
+.photo-zoom {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .photo-zoom {
+  transform: scale(1.03);
+}
+
+.card-lift {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease-out;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+}
+
+.btn-step {
+  transition: background-color 180ms ease-out, transform 140ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease-out;
+}
+.btn-step:hover {
+  transform: translateY(-1px);
+}
+.btn-step:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-enter] {
+  animation: heroEnter 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  [data-enter] {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

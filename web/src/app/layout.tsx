@@ -17,7 +17,12 @@ const syne = Syne({
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="zh-CN" className={`${inter.variable} ${syne.variable}`}>
+    <html lang="zh-CN" data-type="place" className={`${inter.variable} ${syne.variable}`}>
+      <head>
+        <meta name="page-type" content="place" />
+        <meta name="site-kind" content="other" />
+        <meta name="page-kind" content="place" />
+      </head>
       <body className="min-h-screen antialiased">{children}</body>
     </html>
   );

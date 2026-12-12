@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import type { Dictionary, Locale } from "@/lib/i18n";
@@ -8,120 +8,111 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 interface NavbarProps {
   locale: Locale;
   dict: Dictionary["nav"];
-  solid?: boolean;
+  isAffinity?: boolean;
 }
 
-export function Navbar({ locale, dict, solid = false }: NavbarProps) {
-  const [scrolled, setScrolled] = useState(solid);
+export function Navbar({ locale, dict, isAffinity = false }: NavbarProps) {
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (solid) {
-      setScrolled(true);
-      return;
-    }
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [solid]);
 
   const otherLocale: Locale = locale === "zh" ? "en" : "zh";
   const prefix = `/${locale}`;
-  const isLight = scrolled || open;
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,color] duration-200 ease-out ${
-        isLight
-          ? "bg-white/95 backdrop-blur-md border-b border-[var(--line)] text-[var(--ink)]"
-          : "bg-transparent border-b border-transparent text-white"
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line)]/80 bg-white/80 backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 sm:px-8">
+        {/* Brand Wordmark */}
         <Link
           href={prefix}
-          className="text-base sm:text-lg font-black tracking-tight transition-[opacity] duration-150 hover:opacity-80"
+          className="inline-flex items-center gap-2.5 text-sm sm:text-base font-black tracking-tight text-[var(--ink)] transition-[opacity] duration-150 hover:opacity-75"
           style={{ fontFamily: "var(--font-display)" }}
         >
-          {dict.brand}
+          <span
+            aria-hidden="true"
+            className="inline-block h-3.5 w-3.5 bg-[var(--jade)]"
+          />
+          <span>{dict.brand}</span>
         </Link>
 
-        {/* Desktop Single-Line Navigation */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+        {/* Centered Single-Line Nav */}
+        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--muted)]">
           <Link
-            href={`${prefix}#tea`}
-            className="transition-[opacity] duration-150 hover:opacity-70"
+            href={`${prefix}#chapters`}
+            className="transition-[color] duration-150 hover:text-[var(--ink)]"
           >
             {dict.tea}
           </Link>
           <Link
             href={`${prefix}#incense`}
-            className="transition-[opacity] duration-150 hover:opacity-70"
+            className="transition-[color] duration-150 hover:text-[var(--ink)]"
           >
             {dict.incense}
           </Link>
           <Link
             href={`${prefix}/affinity`}
-            className="transition-[opacity] duration-150 hover:opacity-70"
+            className={`transition-[color] duration-150 ${
+              isAffinity ? "text-[var(--jade)] font-semibold" : "hover:text-[var(--ink)]"
+            }`}
           >
             {dict.affinity}
           </Link>
           <Link
             href={`${prefix}#venue`}
-            className="transition-[opacity] duration-150 hover:opacity-70"
+            className="transition-[color] duration-150 hover:text-[var(--ink)]"
           >
             {dict.venue}
           </Link>
+        </nav>
+
+        {/* Right Controls */}
+        <div className="hidden md:flex items-center gap-3">
           <Link
-            href={`${prefix}#book`}
-            className="transition-[opacity] duration-150 hover:opacity-70"
-          >
-            {dict.book}
-          </Link>
-          <Link
-            href={`/${otherLocale}${solid ? "/affinity" : ""}`}
-            className={`pl-4 border-l text-sm font-semibold transition-[opacity] duration-150 hover:opacity-70 ${
-              isLight ? "border-[var(--line)] text-[var(--jade)]" : "border-white/30 text-white"
-            }`}
+            href={`/${otherLocale}${isAffinity ? "/affinity" : ""}`}
+            className="inline-flex h-8 items-center justify-center border border-[var(--line)] px-3 text-xs font-semibold text-[var(--ink)] transition-[border-color,color] duration-150 hover:border-[var(--jade)] hover:text-[var(--jade)]"
           >
             {dict.switchLang}
           </Link>
-        </nav>
+          <Link
+            href={`${prefix}#book`}
+            className="btn-step inline-flex h-8 items-center justify-center bg-[var(--jade)] px-4 text-xs font-semibold text-white hover:bg-[var(--jade-deep)]"
+          >
+            {dict.book}
+          </Link>
+        </div>
 
         {/* Mobile Menu Button */}
         <button
           type="button"
-          aria-label="Toggle menu"
+          aria-label="Toggle navigation"
+          aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="md:hidden p-2 -mr-2"
+          className="md:hidden inline-flex h-11 w-11 items-center justify-center -mr-2 text-[var(--ink)]"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Full-Width Menu */}
       {open && (
-        <div className="md:hidden bg-white text-[var(--ink)] border-b border-[var(--line)] px-6 py-5 flex flex-col gap-4 text-base font-medium">
-          <Link href={`${prefix}#tea`} onClick={() => setOpen(false)}>
+        <div className="md:hidden border-t border-dashed border-[var(--line)] bg-white px-6 py-5 flex flex-col gap-1 text-base font-medium text-[var(--ink)]">
+          <Link href={`${prefix}#chapters`} onClick={() => setOpen(false)} className="py-2.5">
             {dict.tea}
           </Link>
-          <Link href={`${prefix}#incense`} onClick={() => setOpen(false)}>
+          <Link href={`${prefix}#incense`} onClick={() => setOpen(false)} className="py-2.5">
             {dict.incense}
           </Link>
-          <Link href={`${prefix}/affinity`} onClick={() => setOpen(false)}>
+          <Link href={`${prefix}/affinity`} onClick={() => setOpen(false)} className="py-2.5">
             {dict.affinity}
           </Link>
-          <Link href={`${prefix}#venue`} onClick={() => setOpen(false)}>
+          <Link href={`${prefix}#venue`} onClick={() => setOpen(false)} className="py-2.5">
             {dict.venue}
           </Link>
-          <Link href={`${prefix}#book`} onClick={() => setOpen(false)}>
+          <Link href={`${prefix}#book`} onClick={() => setOpen(false)} className="py-2.5 text-[var(--jade)] font-semibold">
             {dict.book}
           </Link>
           <Link
-            href={`/${otherLocale}${solid ? "/affinity" : ""}`}
+            href={`/${otherLocale}${isAffinity ? "/affinity" : ""}`}
             onClick={() => setOpen(false)}
-            className="pt-3 border-t border-[var(--line)] text-[var(--jade)] font-semibold"
+            className="mt-2 pt-3 border-t border-dashed border-[var(--line)] text-sm text-[var(--muted)]"
           >
             {otherLocale === "en" ? "Switch to English" : "切换至中文"}
           </Link>

@@ -48,9 +48,7 @@ export function BookingSection({ locale, dict }: BookingSectionProps) {
             turnstileToken,
           }),
         });
-        if (!res.ok) {
-          throw new Error("Request failed");
-        }
+        if (!res.ok) throw new Error("Request failed");
       }
       setSubmitted(true);
     } catch {
@@ -70,158 +68,162 @@ export function BookingSection({ locale, dict }: BookingSectionProps) {
       : `Hello, I just submitted a free visit request:\nName: ${name}\nGuests: ${guests}\nSession: ${program}\nDate: ${date || "Flexible"}\nContact: ${contact}${note ? `\nNote: ${note}` : ""}`;
 
   return (
-    <section id="book" className="bg-[var(--surface)] hairline-t">
-      <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h2 className="display-wide text-3xl sm:text-4xl lg:text-[2.6rem] text-[var(--ink)] mb-5 max-w-[94%]">
-              {dict.title}
-            </h2>
-            <p className="text-base text-[var(--muted)] leading-relaxed mb-8 max-w-[44ch]">
-              {dict.intro}
-            </p>
-            <div className="pt-6 border-t border-[var(--line)] text-sm text-[var(--muted)] leading-relaxed max-w-[44ch]">
-              {dict.notice}
-            </div>
+    <section id="book" className="rail-section bg-[var(--surface)]/55 px-5 py-20 sm:px-10 sm:py-28">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <h2 className="display-wide text-3xl sm:text-4xl text-[var(--ink)] mb-4">
+            {dict.title}
+          </h2>
+          <p className="text-base text-[var(--muted)] leading-relaxed mb-8 max-w-[44ch]">
+            {dict.intro}
+          </p>
+          <div className="pt-6 border-t border-dashed border-[var(--line)] text-sm text-[var(--muted)] leading-relaxed max-w-[44ch]">
+            {dict.notice}
           </div>
+        </div>
 
-          <div className="lg:col-span-7 bg-white p-8 sm:p-10 border border-[var(--line)]">
-            {submitted ? (
-              <div className="py-6">
-                <CheckCircle2 className="h-8 w-8 text-[var(--jade)] mb-4" />
-                <h3 className="text-xl font-bold text-[var(--ink)] mb-2">
-                  {dict.successTitle}
-                </h3>
-                <p className="text-base text-[var(--muted)] leading-relaxed mb-8">
-                  {dict.successDesc}
-                </p>
-                <div className="flex flex-wrap items-center gap-6">
-                  <a
-                    href={buildWhatsAppUrl(whatsappSummary)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[var(--jade)] text-white px-6 py-3.5 text-sm font-semibold transition-[background-color] duration-200 hover:bg-[var(--jade-deep)]"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    {dict.whatsappConfirm}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setSubmitted(false)}
-                    className="text-sm font-semibold text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
-                  >
-                    {dict.reset}
-                  </button>
-                </div>
+        <div className="lg:col-span-7 border border-[var(--line)] bg-white p-7 sm:p-10">
+          {submitted ? (
+            <div className="py-6">
+              <CheckCircle2 className="h-8 w-8 text-[var(--jade)] mb-4" />
+              <h3 className="text-xl font-bold text-[var(--ink)] mb-2">
+                {dict.successTitle}
+              </h3>
+              <p className="text-base text-[var(--muted)] leading-relaxed mb-8">
+                {dict.successDesc}
+              </p>
+              <div className="flex flex-wrap items-center gap-6">
+                <a
+                  href={buildWhatsAppUrl(whatsappSummary)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-step inline-flex h-11 items-center gap-2 bg-[var(--jade)] px-6 text-sm font-semibold text-white hover:bg-[var(--jade-deep)]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  {dict.whatsappConfirm}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="text-sm font-semibold text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
+                >
+                  {dict.reset}
+                </button>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                  <div>
-                    <label className="block text-sm font-semibold text-[var(--ink)] mb-2">
-                      {dict.nameLabel}
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder={dict.namePlaceholder}
-                      className="w-full border-b border-[var(--line)] bg-transparent py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--muted)]/60 focus:border-[var(--jade)] focus:outline-none transition-[border-color] duration-150"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-[var(--ink)] mb-2">
-                      {dict.guestsLabel}
-                    </label>
-                    <select
-                      value={guests}
-                      onChange={(e) => setGuests(e.target.value)}
-                      className="w-full border-b border-[var(--line)] bg-transparent py-2.5 text-base text-[var(--ink)] focus:border-[var(--jade)] focus:outline-none"
-                    >
-                      {["1", "2", "3", "4", "5", "6+"].map((n) => (
-                        <option key={n} value={n === "6+" ? "6" : n}>
-                          {n}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                  <div>
-                    <label className="block text-sm font-semibold text-[var(--ink)] mb-2">
-                      {dict.programLabel}
-                    </label>
-                    <select
-                      value={program}
-                      onChange={(e) => setProgram(e.target.value)}
-                      className="w-full border-b border-[var(--line)] bg-transparent py-2.5 text-base text-[var(--ink)] focus:border-[var(--jade)] focus:outline-none"
-                    >
-                      {dict.programs.map((p) => (
-                        <option key={p} value={p}>
-                          {p}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-[var(--ink)] mb-2">
-                      {dict.dateLabel}
-                    </label>
-                    <input
-                      type="date"
-                      required
-                      value={date}
-                      onChange={(e) => setDate(e.target.value)}
-                      className="w-full border-b border-[var(--line)] bg-transparent py-2.5 text-base text-[var(--ink)] focus:border-[var(--jade)] focus:outline-none"
-                    />
-                  </div>
-                </div>
-
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
-                  <label className="block text-sm font-semibold text-[var(--ink)] mb-2">
-                    {dict.contactLabel}
+                  <label htmlFor="visit-name" className="block text-sm font-semibold text-[var(--ink)] mb-2">
+                    {dict.nameLabel}
                   </label>
                   <input
+                    id="visit-name"
                     type="text"
                     required
-                    value={contact}
-                    onChange={(e) => setContact(e.target.value)}
-                    placeholder={dict.contactPlaceholder}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder={dict.namePlaceholder}
                     className="w-full border-b border-[var(--line)] bg-transparent py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--muted)]/60 focus:border-[var(--jade)] focus:outline-none transition-[border-color] duration-150"
                   />
                 </div>
-
                 <div>
-                  <label className="block text-sm font-semibold text-[var(--ink)] mb-2">
-                    {dict.noteLabel}
+                  <label htmlFor="visit-guests" className="block text-sm font-semibold text-[var(--ink)] mb-2">
+                    {dict.guestsLabel}
+                  </label>
+                  <select
+                    id="visit-guests"
+                    value={guests}
+                    onChange={(e) => setGuests(e.target.value)}
+                    className="w-full border-b border-[var(--line)] bg-transparent py-2.5 text-base text-[var(--ink)] focus:border-[var(--jade)] focus:outline-none"
+                  >
+                    {["1", "2", "3", "4", "5", "6+"].map((n) => (
+                      <option key={n} value={n === "6+" ? "6" : n}>
+                        {n}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="visit-program" className="block text-sm font-semibold text-[var(--ink)] mb-2">
+                    {dict.programLabel}
+                  </label>
+                  <select
+                    id="visit-program"
+                    value={program}
+                    onChange={(e) => setProgram(e.target.value)}
+                    className="w-full border-b border-[var(--line)] bg-transparent py-2.5 text-base text-[var(--ink)] focus:border-[var(--jade)] focus:outline-none"
+                  >
+                    {dict.programs.map((p) => (
+                      <option key={p} value={p}>
+                        {p}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="visit-date" className="block text-sm font-semibold text-[var(--ink)] mb-2">
+                    {dict.dateLabel}
                   </label>
                   <input
-                    type="text"
-                    value={note}
-                    onChange={(e) => setNote(e.target.value)}
-                    placeholder={dict.notePlaceholder}
-                    className="w-full border-b border-[var(--line)] bg-transparent py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--muted)]/60 focus:border-[var(--jade)] focus:outline-none transition-[border-color] duration-150"
+                    id="visit-date"
+                    type="date"
+                    required
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    className="w-full border-b border-[var(--line)] bg-transparent py-2.5 text-base text-[var(--ink)] focus:border-[var(--jade)] focus:outline-none"
                   />
                 </div>
+              </div>
 
-                <TurnstileWidget onVerify={handleTurnstile} />
+              <div>
+                <label htmlFor="visit-contact" className="block text-sm font-semibold text-[var(--ink)] mb-2">
+                  {dict.contactLabel}
+                </label>
+                <input
+                  id="visit-contact"
+                  type="text"
+                  required
+                  value={contact}
+                  onChange={(e) => setContact(e.target.value)}
+                  placeholder={dict.contactPlaceholder}
+                  className="w-full border-b border-[var(--line)] bg-transparent py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--muted)]/60 focus:border-[var(--jade)] focus:outline-none transition-[border-color] duration-150"
+                />
+              </div>
 
-                {error && <p className="text-sm text-red-700">{error}</p>}
+              <div>
+                <label htmlFor="visit-note" className="block text-sm font-semibold text-[var(--ink)] mb-2">
+                  {dict.noteLabel}
+                </label>
+                <input
+                  id="visit-note"
+                  type="text"
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  placeholder={dict.notePlaceholder}
+                  className="w-full border-b border-[var(--line)] bg-transparent py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--muted)]/60 focus:border-[var(--jade)] focus:outline-none transition-[border-color] duration-150"
+                />
+              </div>
 
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="bg-[var(--jade)] text-white px-7 py-3.5 text-sm font-semibold transition-[background-color,opacity] duration-200 hover:bg-[var(--jade-deep)] disabled:opacity-60 cursor-pointer"
-                  >
-                    {submitting ? dict.submitting : dict.submit}
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
+              <TurnstileWidget onVerify={handleTurnstile} />
+
+              {error && <p className="text-sm text-red-700">{error}</p>}
+
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="btn-step h-12 bg-[var(--jade)] px-7 text-sm font-semibold text-white hover:bg-[var(--jade-deep)] disabled:opacity-60 cursor-pointer"
+                >
+                  {submitting ? dict.submitting : dict.submit}
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       </div>
     </section>

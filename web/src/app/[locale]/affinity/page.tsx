@@ -33,9 +33,11 @@ export default async function AffinityPage({
 
   return (
     <>
-      <Navbar locale={locale} dict={dict.nav} solid />
-      <AffinityGallery locale={locale} dict={dict.affinity} />
-      <Footer locale={locale} dict={dict.footer} nav={dict.nav} />
+      <Navbar locale={locale} dict={dict.nav} isAffinity />
+      <div className="rail-shell bg-white">
+        <AffinityGallery locale={locale} dict={dict.affinity} />
+      </div>
+      <Footer locale={locale} dict={dict.footer} closing={dict.closing} nav={dict.nav} />
     </>
   );
 }

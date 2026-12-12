@@ -24,35 +24,42 @@ export interface Dictionary {
     home: string;
   };
   hero: {
-    headline: string;
+    headlineLine1: string;
+    headlineLine2: string;
     subline: string;
-    cta: string;
+    primaryCta: string;
+    secondaryLink: string;
+    stageViews: { key: string; label: string; image: string }[];
   };
   mission: {
     title: string;
     items: { title: string; body: string }[];
   };
-  tea: {
+  chapters: {
     title: string;
     intro: string;
-    items: { title: string; detail: string }[];
-    cta: string;
+    items: {
+      id: string;
+      title: string;
+      summary: string;
+      points: string[];
+      image: string;
+    }[];
   };
   incense: {
     title: string;
     intro: string;
     steps: { name: string; desc: string }[];
-    highlights: { title: string; detail: string }[];
     affinityCta: string;
+  };
+  affinityPreview: {
+    title: string;
+    viewAll: string;
+    intro: string;
   };
   venue: {
     title: string;
     intro: string;
-    captions: {
-      facade: string;
-      temple: string;
-      interior: string;
-    };
     walkingTitle: string;
     walkingItems: { place: string; distance: string }[];
     toolsTitle: string;
@@ -62,6 +69,10 @@ export interface Dictionary {
     whatsappAsk: string;
     hoursLabel: string;
     parkingNote: string;
+  };
+  faq: {
+    title: string;
+    items: { q: string; a: string }[];
   };
   booking: {
     title: string;
@@ -83,6 +94,12 @@ export interface Dictionary {
     whatsappConfirm: string;
     reset: string;
     notice: string;
+  };
+  closing: {
+    headline: string;
+    subline: string;
+    primaryCta: string;
+    secondaryCta: string;
   };
   affinity: {
     title: string;
@@ -125,19 +142,26 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     nav: {
       brand: "南洋禅茶文化传承中心",
-      tea: "南洋禅茶",
+      tea: "实修章节",
       incense: "马来香道",
       affinity: "香茶结缘",
-      venue: "场地导览",
+      venue: "道场导览",
       book: "预约参访",
       switchLang: "EN",
       home: "返回首页",
     },
     hero: {
-      headline: "以茶香入静，归本心清凉",
+      headlineLine1: "以茶香入静，",
+      headlineLine2: "归本心清凉",
       subline:
-        "马六甲鸡场街世遗核心区纯公益禅修空间，面向海内外大众免费开放禅茶、香道与静坐共修。",
-      cta: "预约公益参访",
+        "坐落于马六甲鸡场街青云亭旁，纯公益免费开放。以南洋禅茶、马来沉香打篆与静坐共修，陪伴海内外有缘人安顿身心。",
+      primaryCta: "预约公益参访",
+      secondaryLink: "浏览香茶结缘",
+      stageViews: [
+        { key: "facade", label: "鸡场街骑楼外景", image: "/images/venue_facade.jpg" },
+        { key: "interior", label: "二楼静修茶席", image: "/images/zen_space_interior.jpg" },
+        { key: "temple", label: "明代青云亭邻境", image: "/images/cheng_hoon_teng.jpg" },
+      ],
     },
     mission: {
       title: "不立宗派，回归实修的南洋道场",
@@ -148,7 +172,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
         },
         {
           title: "去神秘化实修",
-          body: "不谈神通玄学，只以静坐呼吸、一盏清茶与一炉沉香，陪伴现代人舒缓焦虑、安顿身心。",
+          body: "不谈神通玄学，只以静坐呼吸、一盏清茶与一炉沉香，陪伴现代人舒缓焦虑、回归当下清明。",
         },
         {
           title: "纯公益免费开放",
@@ -156,30 +180,50 @@ export const dictionaries: Record<Locale, Dictionary> = {
         },
       ],
     },
-    tea: {
-      title: "南洋禅茶：以茶会友，以静修心",
+    chapters: {
+      title: "三处日常修学，安顿身心",
       intro:
-        "承接福建武夷、安溪与南洋数百年海上茶缘，以温润茶汤为方便法门，向马六甲本地民众、年轻一代及国际友人敞开清净茶席。",
+        "在鸡场街的喧嚣之外，推门上二楼，即可进入免费开放的南洋禅意空间。按个人因缘参与品茗、静坐或周末亲子共读。",
       items: [
         {
-          title: "日常公益茶席",
-          detail: "免费预约入席，品饮闽南老茶与南洋清茶，茶艺义工提供中英双语文化交流。",
+          id: "tea",
+          title: "南洋禅茶共修",
+          summary: "承接福建武夷、安溪与南洋数百年海上茶缘，以温润茶汤为方便法门，向本地民众与国际友人敞开清净茶席。",
+          points: [
+            "日常公益茶席免费预约入席，中英双语文化交流",
+            "结合呼吸观照与二十分钟止语品茗，练习当下觉察",
+            "公益接待海内外禅修团与各地师兄，联动一楼能仁素食",
+          ],
+          image: "/images/zen_tea.jpg",
         },
         {
-          title: "禅茶静坐共修",
-          detail: "结合呼吸观照、实修打坐与二十分钟止语品茗，在日常行住坐卧中练习当下觉察。",
+          id: "incense-chapter",
+          title: "马来沉香静心",
+          summary: "依托马来西亚天然沉香原产地优势，将宋代古法打篆融入公益静心修学，在理灰与填粉之间训练沉稳专注力。",
+          points: [
+            "纯天然马来沉香原粉，零化学助燃与人工香精",
+            "五步打篆仪轨直观易入门，深受国际友人与年轻群体喜爱",
+            "燃香静坐二十分钟，感受沉香温润安神之力",
+          ],
+          image: "/images/incense_ceremony.jpg",
         },
         {
-          title: "海内外游学参访接待",
-          detail: "公益接待各地师兄、海外共修组与文化参访团，联动一楼能仁素食护持半日修学。",
+          id: "family",
+          title: "海外亲子与双语读书会",
+          summary: "发挥海外道场无年龄准入限制的优势，周末免费面向家长与孩子同步开放儿童静心营、香道与经典双语共读。",
+          points: [
+            "家长禅修与儿童静心营同步开展，避免家庭修学割裂",
+            "中英文双语读书会，让当地华裔青年与国际友人轻松走近佛法",
+            "免费结缘中心编印的双语禅修入门读本",
+          ],
+          image: "/images/zen_space_interior.jpg",
         },
       ],
-      cta: "前往香茶结缘图鉴",
     },
     incense: {
-      title: "马来香道：借香摄心，护念亲子",
+      title: "一炉马来沉香的五步定力练习",
       intro:
-        "马来西亚是全球天然沉香核心产区。中心将宋代古法打篆融入公益静心修学，让大人与孩子在手稳心静之间体会禅意定力。",
+        "不需要任何基础，跟着义工完成五步古法打篆，让散乱的思绪随动作慢下来。",
       steps: [
         { name: "理灰", desc: "以香押轻抚白色炉灰，将起伏不平抚至平整如镜，隐喻安顿浮躁心绪。" },
         { name: "置篆", desc: "轻放莲花或祥云铜篆模于炉心，调匀呼吸，让动作回归沉稳细致。" },
@@ -187,27 +231,18 @@ export const dictionaries: Record<Locale, Dictionary> = {
         { name: "起篆", desc: "双手稳持铜篆垂直提起，完整香印静现灰面，体会松紧适度的平衡。" },
         { name: "闻香", desc: "点燃香首，伴一缕清烟静坐品茗二十分钟，感受沉香温润安神之力。" },
       ],
-      highlights: [
-        {
-          title: "海外周末亲子禅修与双语读书会",
-          detail: "发挥海外无年龄限制的优势，周末免费面向家长与孩子同步开放儿童静心营、香道体验与经典共读。",
-        },
-        {
-          title: "清净香茶与禅修法宝免费结缘",
-          detail: "中心整理的天然沉香、禅茶与中英禅修读本均不作商业售卖，欢迎至结缘页登记领取或随喜护持。",
-        },
-      ],
-      affinityCta: "浏览香与茶结缘页",
+      affinityCta: "浏览香与茶公益结缘页",
+    },
+    affinityPreview: {
+      title: "道场风物，免费公益结缘",
+      viewAll: "查看全部结缘风物",
+      intro:
+        "中心整理的闽南老茶、马来原生天然沉香与双语禅修读本均不作商业售卖，仅作现场免费结缘或登记由义工联系寄送。",
     },
     venue: {
-      title: "实体道场巡礼与马六甲世遗导览",
+      title: "马六甲鸡场街世遗步行圈",
       intro:
-        "道场位于鸡场街历史核心区极具辨识度的翠绿转角老骑楼，一楼为居士护持的能仁素食，二楼为静谧禅茶香道空间。",
-      captions: {
-        facade: "实体建筑外景：马六甲鸡场街区翠绿转角老骑楼（一楼能仁素食，二楼禅茶香道）",
-        temple: "步行约 3 分钟可达明代世界文化遗产青云亭",
-        interior: "二楼南洋百叶窗禅茶静修空间视觉参考",
-      },
+        "道场位于鸡场街历史区极具辨识度的翠绿转角老骑楼，一楼为居士护持的能仁素食，二楼为公益禅茶与香道静修空间。",
       walkingTitle: "5 分钟世遗黄金步行圈",
       walkingItems: [
         { place: "一楼 · 能仁素食（居士护持）", distance: "0 分钟 · 同楼联动" },
@@ -215,17 +250,42 @@ export const dictionaries: Record<Locale, Dictionary> = {
         { place: "明代青云亭（世界遗产）", distance: "步行约 3 分钟" },
         { place: "鸡场街主街及福建、漳州会馆", distance: "步行约 3 至 5 分钟" },
       ],
-      toolsTitle: "到场导航与交通指引",
-      openMaps: "打开 Google Maps 导航",
-      copyGrab: "复制 Grab 叫车英文地址",
+      toolsTitle: "到场指引与交通提示",
+      openMaps: "查看区域地图",
+      copyGrab: "复制 Grab 叫车地址",
       copiedGrab: "已复制英文地址",
-      whatsappAsk: "WhatsApp 联系义工问路",
+      whatsappAsk: "WhatsApp 联系义工",
       hoursLabel: "公益开放时间",
-      parkingNote: "鸡场街周五至周日傍晚起实行步行街封路，自驾前往建议停放于周边公共停车场后步行入街。",
+      parkingNote: "鸡场街周五至周日傍晚实行步行街封路，自驾建议停放于周边公共停车场后步行约 3 分钟抵达。",
+    },
+    faq: {
+      title: "你可能想知道",
+      items: [
+        {
+          q: "所有禅茶、香道与静坐共修真的完全免费吗？",
+          a: "是的。本中心为纯公益佛教禅修与南洋传统文化传承空间，所有茶席、打篆香道、静坐共修与亲子读书会均不设任何收费门槛，亦不推销商品，仅随缘接受大众发心护持。",
+        },
+        {
+          q: "没有任何禅修或宗教背景，可以直接参加吗？",
+          a: "非常欢迎。道场不立宗派、不谈玄学，无论您是马六甲本地居民、国际旅人，还是希望舒缓工作压力的上班族，都可以把这里当作一处安静喝茶、练习呼吸与放松身心的空间。",
+        },
+        {
+          q: "周末可以带小朋友一起参加吗？",
+          a: "可以。海外道场没有年龄限制，我们特别鼓励家长带着孩子一起参与周末亲子香道、静心小游戏与双语读书会，让孩子从小培养专注力与平和心性。",
+        },
+        {
+          q: "需要提前预约，还是逛鸡场街路过可以直接上楼？",
+          a: "建议提前通过本页或 WhatsApp 登记，方便义工提前温壶备茶、准备香灰与蒲团；若路过鸡场街且当日有空席，亦欢迎直接从一楼能仁素食旁上楼随缘入席。",
+        },
+        {
+          q: "结缘页展示的禅茶、沉香和读本如何领取？",
+          a: "进入「香茶结缘」页面挑选所需风物并提交公益结缘登记，可选择到马六甲道场现场免费自取，或由义工通过 WhatsApp 与您联系安排寄送。",
+        },
+      ],
     },
     booking: {
       title: "预约公益参访与共修",
-      intro: "全程免费开放。填写以下信息即可登记参访，提交后义工将通过 WhatsApp 或邮件与您确认时段。",
+      intro: "填写以下信息即可登记参访，数据安全存档于道场后台，义工将通过 WhatsApp 与您确认具体时段。",
       nameLabel: "您的称呼",
       namePlaceholder: "请输入姓名或法名",
       guestsLabel: "同行人数",
@@ -233,7 +293,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       programs: ["日常公益茶席", "马来沉香打篆静心", "禅茶静坐共修", "周末亲子禅修与读书会", "团体游学参访"],
       dateLabel: "意向日期",
       contactLabel: "WhatsApp 或微信号",
-      contactPlaceholder: "例如 +60 12-xxx xxxx 或微信号",
+      contactPlaceholder: "例如 WhatsApp 号码或微信号",
       noteLabel: "备注说明（选填）",
       notePlaceholder: "如携带小朋友、需英文接待或团体人数说明",
       submit: "提交公益预约",
@@ -243,6 +303,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
       whatsappConfirm: "通过 WhatsApp 通知义工",
       reset: "重新填写预约",
       notice: "本中心为纯公益禅修文化空间，所有茶席、香道与共修活动均不收取任何费用。",
+    },
+    closing: {
+      headline: "一盏南洋清茶，静候有缘人",
+      subline: "在马六甲百年鸡场街，随时推门进来喝一杯茶、点一炉香、静坐片刻。",
+      primaryCta: "预约公益参访",
+      secondaryCta: "浏览香茶结缘",
     },
     affinity: {
       title: "香与茶公益结缘",
@@ -278,7 +344,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     footer: {
       pledge: "纯公益佛教禅修与南洋传统文化传承空间 · 免费开放 · 随喜护持",
-      copyright: "南洋禅茶文化传承中心 · 马来西亚马六甲",
+      copyright: "南洋禅茶文化传承中心 · 马来西亚马六甲鸡场街",
     },
   },
   en: {
@@ -292,7 +358,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     nav: {
       brand: "Nanyang Zen Heritage",
-      tea: "Zen Tea",
+      tea: "Practice",
       incense: "Incense",
       affinity: "Offerings",
       venue: "Sanctuary",
@@ -301,80 +367,98 @@ export const dictionaries: Record<Locale, Dictionary> = {
       home: "Home",
     },
     hero: {
-      headline: "Stillness in Tea, Clarity in Breath",
+      headlineLine1: "Stillness in Tea,",
+      headlineLine2: "Clarity in Breath",
       subline:
-        "A non-profit Zen sanctuary in Melaka's Jonker Street UNESCO Heritage Zone. Free tea, agarwood incense, and mindful meditation open to all.",
-      cta: "Reserve a Free Visit",
+        "A non-profit Zen sanctuary steps from Cheng Hoon Teng Temple in Melaka. Free Nanyang tea, agarwood seal incense, and seated meditation open to all.",
+      primaryCta: "Reserve a Free Visit",
+      secondaryLink: "Explore Offerings",
+      stageViews: [
+        { key: "facade", label: "Jonker Heritage Facade", image: "/images/venue_facade.jpg" },
+        { key: "interior", label: "Upstairs Tea Sanctuary", image: "/images/zen_space_interior.jpg" },
+        { key: "temple", label: "Cheng Hoon Teng Neighbor", image: "/images/cheng_hoon_teng.jpg" },
+      ],
     },
     mission: {
       title: "Non-Sectarian Practice Rooted in Melaka Heritage",
       items: [
         {
           title: "Ming Dynasty Lineage",
-          body: "Steps from the 17th-century Cheng Hoon Teng Temple and Cheng Ho Cultural Museum, grounded in Melaka's unbroken heritage.",
+          body: "Steps from 17th-century Cheng Hoon Teng Temple and Cheng Ho Cultural Museum, grounded in Melaka's unbroken heritage.",
         },
         {
           title: "Practical Mindfulness",
-          body: "Free from mysticism or sectarian walls. Simple seated meditation, tea, and incense to ease modern stress and restore calm.",
+          body: "Free from mysticism or sectarian walls. Simple seated breathwork, tea, and incense to ease modern stress and restore calm.",
         },
         {
           title: "Entirely Non-Profit",
-          body: "Every session is free of charge. Connected with the vegetarian cafe downstairs and sustained solely by voluntary generosity.",
+          body: "Every session is complimentary. Paired with the vegetarian cafe downstairs and sustained solely by voluntary generosity.",
         },
       ],
     },
-    tea: {
-      title: "Nanyang Zen Tea: Mindful Presence in Every Cup",
+    chapters: {
+      title: "Three Ways to Practice With Us",
       intro:
-        "Drawing from centuries of maritime tea heritage between Fujian and Melaka, our second-floor tea table welcomes locals, travelers, and families free of charge.",
+        "Step off bustling Jonker Street up to our quiet second-floor sanctuary. Join a tea table, press natural agarwood, or bring your family on weekends.",
       items: [
         {
-          title: "Daily Open Tea Table",
-          detail: "Complimentary seated tastings of aged Fujian oolong and white tea with bilingual cultural hosting.",
+          id: "tea",
+          title: "Nanyang Zen Tea Table",
+          summary: "Drawing from centuries of maritime tea heritage between Fujian and Melaka, welcoming locals and travelers free of charge.",
+          points: [
+            "Complimentary seated tastings of aged Fujian oolong and white tea",
+            "Guided breath awareness paired with twenty minutes of silent tea drinking",
+            "Group and study visits hosted alongside vegetarian meals downstairs",
+          ],
+          image: "/images/zen_tea.jpg",
         },
         {
-          title: "Silent Tea & Seated Meditation",
-          detail: "Guided breath awareness followed by twenty minutes of silent tea drinking to cultivate calm clarity.",
+          id: "incense-chapter",
+          title: "Malaysian Agarwood Practice",
+          summary: "Honoring Malaysia's native agarwood heritage through traditional seal incense crafting to train steady hands and calm focus.",
+          points: [
+            "Pure Malaysian agarwood powder with zero chemical accelerators",
+            "Beginner-friendly five-step ritual appreciated by international visitors",
+            "Twenty minutes of quiet seated awareness as natural woodsmoke rises",
+          ],
+          image: "/images/incense_ceremony.jpg",
         },
         {
-          title: "Group & Study Visits",
-          detail: "Welcoming overseas meditation groups and cultural visitors, paired with wholesome vegetarian meals downstairs.",
+          id: "family",
+          title: "Weekend Family & Bilingual Circles",
+          summary: "Open to parents and children together every weekend with free mindfulness activities, seal incense, and bilingual reading.",
+          points: [
+            "Simultaneous adult meditation and youth mindfulness sessions",
+            "English and Mandarin reading circles welcoming local youth and visitors",
+            "Complimentary bilingual meditation handbooks compiled by volunteers",
+          ],
+          image: "/images/zen_space_interior.jpg",
         },
       ],
-      cta: "Explore Tea & Incense Offerings",
     },
     incense: {
-      title: "Malaysian Agarwood & Seal Incense Practice",
+      title: "Five Steps of Seal Incense Focus",
       intro:
-        "Malaysia is home to the world's finest natural agarwood. Pressing traditional seal incense trains steady hands, deep focus, and quiet joy for adults and children alike.",
+        "No experience needed. Follow our volunteers through five calm movements to settle a busy mind.",
       steps: [
-        { name: "Level Ash", desc: "Gently smooth fine white incense ash with a brass press, settling restlessness into stillness." },
-        { name: "Place Seal", desc: "Set the lotus or cloud bronze stencil at the center of the censer with calm, steady breathing." },
+        { name: "Level Ash", desc: "Gently smooth fine white ash with a brass press, settling restlessness into stillness." },
+        { name: "Place Seal", desc: "Set the lotus bronze stencil at the center of the censer with calm, steady breathing." },
         { name: "Fill Powder", desc: "Spoon pure Malaysian agarwood powder into the carved grooves with unhurried focus." },
         { name: "Lift Stencil", desc: "Raise the bronze mold vertically to reveal an unbroken spiral of fragrant powder." },
-        { name: "Sit & Breathe", desc: "Light the tip and rest in twenty minutes of quiet awareness as gentle woodsmoke rises." },
+        { name: "Sit & Breathe", desc: "Light the tip and rest in twenty minutes of quiet awareness as woodsmoke rises." },
       ],
-      highlights: [
-        {
-          title: "Weekend Family Meditation & Bilingual Reading",
-          detail: "Open to parents and children together every weekend with free mindfulness games, seal incense crafting, and bilingual reading circles.",
-        },
-        {
-          title: "Free Cultural Offerings & Study Booklets",
-          detail: "Our curated teas, pure Malaysian agarwood, and bilingual meditation guides are never sold commercially and are shared freely by request.",
-        },
-      ],
-      affinityCta: "View Tea & Incense Offerings",
+      affinityCta: "Explore Tea & Incense Offerings",
+    },
+    affinityPreview: {
+      title: "Sanctuary Offerings Shared Freely",
+      viewAll: "View all offerings",
+      intro:
+        "Curated Fujian teas, pure Malaysian agarwood, and bilingual booklets are never sold commercially. Request free sanctuary pickup or volunteer delivery.",
     },
     venue: {
-      title: "Visit the Heritage Shophouse in Melaka",
+      title: "Jonker Street UNESCO Heritage Circle",
       intro:
-        "Housed inside a landmark emerald-green corner shophouse in Jonker Street's UNESCO zone, directly above Neng Ren Vegetarian Cafe.",
-      captions: {
-        facade: "Corner heritage shophouse in Jonker Street: Vegetarian Cafe on floor 1, Zen Tea & Incense Sanctuary on floor 2",
-        temple: "3-minute walk to Ming-era Cheng Hoon Teng Temple",
-        interior: "Second-floor Nanyang louvered timber sanctuary reference",
-      },
+        "Located inside a landmark emerald-green corner shophouse above Neng Ren Vegetarian Cafe in Melaka's historic district.",
       walkingTitle: "5-Minute Heritage Walking Circle",
       walkingItems: [
         { place: "Ground Floor · Neng Ren Vegetarian Cafe", distance: "0 min · Same building" },
@@ -383,16 +467,41 @@ export const dictionaries: Record<Locale, Dictionary> = {
         { place: "Jonker Walk & Historic Clan Associations", distance: "3 to 5 min walk" },
       ],
       toolsTitle: "Arrival & Navigation Tools",
-      openMaps: "Open in Google Maps",
+      openMaps: "See the area",
       copyGrab: "Copy Grab Pickup Address",
       copiedGrab: "Address Copied",
       whatsappAsk: "Ask Volunteers on WhatsApp",
       hoursLabel: "Open Hours",
-      parkingNote: "Jonker Street closes to cars Friday through Sunday evenings. Drivers may park at nearby public lots and walk 3 minutes.",
+      parkingNote: "Jonker Street closes to traffic Friday through Sunday evenings. Nearby public parking is a 3-minute walk away.",
+    },
+    faq: {
+      title: "Common Questions",
+      items: [
+        {
+          q: "Are tea, incense, and meditation sessions really free?",
+          a: "Yes. This is a strictly non-profit Zen sanctuary. All sessions and reading circles are completely free with no commercial sales or hidden fees.",
+        },
+        {
+          q: "Do I need any religious or meditation background to visit?",
+          a: "Not at all. Our practice is non-sectarian and grounded in everyday mindfulness. Travelers, locals, and complete beginners are all warmly welcome.",
+        },
+        {
+          q: "Can children join with their parents?",
+          a: "Yes. Every weekend we welcome families together for gentle seal incense crafting, mindfulness exercises, and bilingual reading circles.",
+        },
+        {
+          q: "Should I book ahead or can I walk in?",
+          a: "Booking ahead helps volunteers prepare tea and cushions for your group, though walk-in visitors are also welcome whenever seats are open.",
+        },
+        {
+          q: "How do I receive tea, incense, or meditation booklets?",
+          a: "Visit our Offerings page to register for free pickup at the Melaka sanctuary or request volunteer contact for mailing.",
+        },
+      ],
     },
     booking: {
       title: "Reserve a Free Visit or Session",
-      intro: "All sessions are complimentary. Submit your preferred time and our Melaka volunteers will confirm via WhatsApp or email.",
+      intro: "Submit your preferred time below. Our Melaka volunteers will confirm via WhatsApp or email.",
       nameLabel: "Your Name",
       namePlaceholder: "Enter your name",
       guestsLabel: "Number of Guests",
@@ -406,7 +515,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       ],
       dateLabel: "Preferred Date",
       contactLabel: "WhatsApp or WeChat",
-      contactPlaceholder: "e.g. +60 12-xxx xxxx",
+      contactPlaceholder: "Enter your WhatsApp or WeChat ID",
       noteLabel: "Notes (Optional)",
       notePlaceholder: "Children joining, preferred language, or group size",
       submit: "Submit Free Request",
@@ -416,6 +525,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
       whatsappConfirm: "Confirm via WhatsApp",
       reset: "Make Another Request",
       notice: "This sanctuary is entirely non-profit. No fees are charged for tea, incense, or meditation sessions.",
+    },
+    closing: {
+      headline: "A Quiet Cup Awaits in Melaka",
+      subline: "Whenever you pass through Jonker Street, step upstairs for tea, incense, and a breath of calm.",
+      primaryCta: "Reserve a Free Visit",
+      secondaryCta: "Explore Offerings",
     },
     affinity: {
       title: "Tea & Incense Cultural Offerings",
@@ -451,7 +566,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     footer: {
       pledge: "Non-Profit Buddhist Zen & Nanyang Heritage Sanctuary · Free & Open to All",
-      copyright: "Nanyang Zen Tea & Incense Heritage Center · Melaka, Malaysia",
+      copyright: "Nanyang Zen Tea & Incense Heritage Center · Jonker Street, Melaka",
     },
   },
 };
