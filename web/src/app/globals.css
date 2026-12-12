@@ -7,6 +7,7 @@
   --muted: #525B56;
   --jade: #0D5C46;
   --jade-deep: #07382A;
+  --jade-tint: #A7D7C5;
   --line: #DCE2DF;
 }
 
@@ -18,7 +19,7 @@
   --color-jade: var(--jade);
   --color-jade-deep: var(--jade-deep);
   --color-line: var(--line);
-  --font-display: var(--font-syne), "Lantinghei SC", "PingFang SC", "Noto Sans SC", "Arial Black", sans-serif;
+  --font-display: var(--font-syne), "Lantinghei SC", "PingFang SC", "Noto Sans SC", sans-serif;
   --font-sans: var(--font-inter), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, sans-serif;
 }
 
@@ -29,6 +30,7 @@ html {
   font-feature-settings: "tnum" on;
   font-variant-numeric: tabular-nums;
   overflow-x: clip;
+  scrollbar-color: var(--jade) var(--surface);
 }
 
 body {
@@ -38,14 +40,30 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+  caret-color: var(--jade);
 }
 
-/* Wide & flat ultra-bold sans display headings */
+/* Themed browser surfaces (selection, focus ring, underline offset) */
+::selection {
+  background-color: var(--jade);
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid var(--jade);
+  outline-offset: 3px;
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+/* Wide & flat ultra-bold sans display headings (tracking floor -0.035em) */
 .display-wide {
   font-family: var(--font-display);
   font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
   display: block;
   max-width: 100%;
   transform: scaleY(0.84);
@@ -55,8 +73,8 @@ body {
 .display-wide-center {
   font-family: var(--font-display);
   font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
   display: inline-block;
   max-width: 100%;
   transform: scaleY(0.84);
@@ -73,13 +91,13 @@ body {
   }
 }
 
-/* Architectural dashed rail system inspired by leibox.pantoria.cn */
+/* Architectural dashed rail system */
 .rail-shell {
   position: relative;
   margin-left: auto;
   margin-right: auto;
   width: 100%;
-  max-width: 72rem; /* max-w-6xl */
+  max-width: 72rem;
   border-left: 1px dashed var(--line);
   border-right: 1px dashed var(--line);
 }
@@ -89,7 +107,6 @@ body {
   border-top: 1px dashed var(--line);
 }
 
-/* Precision corner crosshairs at dashed rail intersections */
 .rail-section::before,
 .rail-section::after {
   content: "+";
@@ -97,7 +114,7 @@ body {
   top: -10px;
   font-size: 12px;
   line-height: 1;
-  color: #9CA7A1;
+  color: #8A9690;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   user-select: none;
   pointer-events: none;
@@ -111,9 +128,9 @@ body {
   right: -5px;
 }
 
-/* Subtle hover micro-animations per design-taste-frontend rule 5 */
+/* Micro-interactions */
 .photo-zoom {
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .group:hover .photo-zoom {
   transform: scale(1.03);
@@ -139,7 +156,7 @@ body {
 @keyframes heroEnter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
